@@ -371,14 +371,15 @@ booking = f"""
 
 <section class="section" id="quote">
   <div class="container form-wrap">
-    <form class="form-card" id="quote-form" action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
+    <form class="form-card" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <h2>Request a quote</h2>
       <p style="color:var(--muted)">Fields marked <span style="color:#c0392b">*</span> are required. We'll reply as soon as we can, usually the same day.</p>
 
-      <input type="hidden" name="_subject" value="New quote request: Two Guys and a Van website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="{DOMAIN}/thank-you.html">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="722427d1-3a26-45fd-aaa8-1635bea5d9dc">
+      <input type="hidden" name="subject" value="New quote request: Two Guys and a Van website">
+      <input type="hidden" name="from_name" value="Two Guys and a Van Website">
+      <input type="hidden" name="redirect" value="{DOMAIN}/thank-you.html">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset>
         <legend>Your contact information</legend>

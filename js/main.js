@@ -33,7 +33,7 @@
     form.addEventListener('submit', function (e) {
       var firstBad = null;
       fields.forEach(function (f) {
-        if (f.type === 'hidden' || f.name === '_honey') return;
+        if (f.type === 'hidden' || f.name === 'botcheck') return;
         if (!f.checkValidity()) { f.classList.add('field-error'); if (!firstBad) firstBad = f; }
         else f.classList.remove('field-error');
       });
