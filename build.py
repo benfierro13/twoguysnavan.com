@@ -5,6 +5,8 @@ import os, sys
 OUT = sys.argv[1]
 DOMAIN = "https://twoguysnavan.com"
 EMAIL = "BenFierro@twoguysnavan.com"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597430529154"
+FB_ICON = '<svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>'
 BEN = ("Ben", "201-961-5535", "+12019615535")
 LOU = ("Lou", "201-551-2718", "+12015512718")
 TOWNS = [("Ewing", "NJ"), ("Trenton", "NJ"), ("Princeton", "NJ"), ("Lambertville", "NJ"),
@@ -103,6 +105,7 @@ def page(filename, title, description, body, active=None):
           <li><a href="tel:{LOU[2]}">Lou: {LOU[1]}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li>Ewing, New Jersey</li>
+          <li><a class="fb-link" href="{FACEBOOK}" target="_blank" rel="noopener">{FB_ICON} Follow us on Facebook</a></li>
         </ul>
       </div>
     </div>
@@ -141,6 +144,7 @@ schema = f"""<script type="application/ld+json">
 "url":"{DOMAIN}/","logo":"{DOMAIN}/images/logo-square.jpg","image":"{DOMAIN}/images/team.jpg",
 "email":"{EMAIL}","telephone":"{BEN[2]}",
 "address":{{"@type":"PostalAddress","addressLocality":"Ewing","addressRegion":"NJ","addressCountry":"US"}},
+"sameAs":["{FACEBOOK}"],
 "areaServed":[{",".join(f'"{t}, {s}"' for t, s in TOWNS)}]}}
 </script>"""
 
@@ -485,10 +489,11 @@ contact = f"""
 
 <section class="section">
   <div class="container">
-    <div class="grid grid-3 contact-cards">
+    <div class="grid grid-2 contact-cards">
       <div class="card"><div class="icon">📞</div><h3>Call or text Ben</h3><a class="big" href="tel:{BEN[2]}">{BEN[1]}</a></div>
       <div class="card"><div class="icon">📞</div><h3>Call or text Lou</h3><a class="big" href="tel:{LOU[2]}">{LOU[1]}</a></div>
       <div class="card"><div class="icon">✉️</div><h3>Email us</h3><a class="big" href="mailto:{EMAIL}" style="font-size:18px">{EMAIL}</a></div>
+      <div class="card"><div class="icon fb">{FB_ICON}</div><h3>Follow us on Facebook</h3><a class="big" href="{FACEBOOK}" target="_blank" rel="noopener" style="font-size:18px">Two Guys and a Van &rarr;</a></div>
     </div>
     <div class="notice" style="margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
       <span><strong>Want a price?</strong> The fastest way is our quote form. Tell us about the job and we'll get right back to you.</span>
