@@ -71,7 +71,7 @@
 
 <section class="section" id="quote">
   <div class="container form-wrap">
-    <form class="form-card" action="https://formsubmit.co/BenFierro@twoguysnavan.com" method="POST">
+    <form class="form-card" id="quote-form" action="https://formsubmit.co/BenFierro@twoguysnavan.com" method="POST" novalidate>
       <h2>Request a quote</h2>
       <p style="color:var(--muted)">Fields marked <span style="color:#c0392b">*</span> are required. We'll reply as soon as we can, usually the same day.</p>
 
@@ -144,6 +144,7 @@
         </div>
       </fieldset>
 
+      <p class="form-error" id="form-error" role="alert" hidden>Please fill in the fields highlighted in red.</p>
       <button class="btn" type="submit">Send My Quote Request</button>
       <p class="form-note">Your info goes straight to us and is never shared or sold.</p>
     </form>

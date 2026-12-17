@@ -365,3 +365,8 @@ textarea { min-height: 150px; resize: vertical; }
   .hero-full::after { display: none; }
   .hero-full-inner { padding-top: 36px; padding-bottom: 50px; }
 }
+
+/* Form validation feedback */
+.field-error, .field-error:focus { border-color: #c0392b !important; box-shadow: 0 0 0 3px rgba(192,57,43,.15) !important; background: #fff6f5 !important; }
+.form-error { background: #fff6f5; border: 1px solid #e3b5ae; color: #a5281b; border-radius: 10px; padding: 12px 14px; font-weight: 600; font-size: 15px; margin: 0 0 14px; }
+.form-card button[disabled] { opacity: .7; cursor: wait; transform: none; }
